@@ -13,8 +13,8 @@ You can get a warehouse in two ways:
 
 ```bash
 make install
-make download        # gets 191 zips from CMS, NBER and the Wayback Machine; MIRROR=<url> gets the 6 archive-only zips
-make check-sources   # must show 197 of 197
+make download        # gets the zips from NBER, CMS and the Wayback Machine
+make check-sources   # must show 199 of 199
 make load            # 3 to 4 hours
 make validate
 make export          # must show "continuity with release ...: ok"
@@ -22,10 +22,11 @@ make export          # must show "continuity with release ...: ok"
 
 `releases/sources.csv` gives the sha256 and the URL of each zip. These are the origins of the zips:
 
-- CMS serves the zips from January 2021 and later. In October 2026, CMS removed the older zips.
-- Of the 127 older zips, 105 come from the [NBER NPI/NPPES cumulative collection](https://data.nber.org/npi/). They are in the per-year directories, `backfiles/` and `nppes/zip-orig/`.
-- 16 older zips come from Wayback Machine captures of the CMS hosts.
-- Six zips have no public source: October and November 2019, and April, August, September and November 2020. `make download` reports them as missing. `MIRROR=<url>` gets them from a private copy.
+- 194 zips come from the [NBER NPI/NPPES cumulative collection](https://data.nber.org/npi/).
+- 4 zips have a CMS URL: May 2025, and July, November and December 2026. In December 2026, CMS served only November and December 2026.
+- 1 zip comes from a Wayback Machine capture.
+
+CMS published the November 2026 file two times. The first file is from 2026-11-03. The second file replaced it on 2026-11-09, and its data is as of 2026-11-08. `sources.csv` records the second file. The NBER copy (`npi_raw_202611.zip`) has the size of the first file. Do not use it in place of the CMS file.
 
 CAUTION: CMS can remove more zips. Before each release, make sure that the recorded URLs still answer.
 
