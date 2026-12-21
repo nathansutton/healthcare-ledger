@@ -7,7 +7,7 @@ quarter, extracted from PECOS (the Medicare enrollment system):
     one row per enrollment: NPI, CCN, the PECOS associate id (PAC id) of the legal entity, name and doing-business-as
     name, incorporation, organization structure, proprietary or nonprofit, practice address, and per type some extras
     (hospital subgroups, the nursing home affiliated entity, the home health practice location type).
-``<Type>_All_Owners_<date>.csv``
+``<Type>_All_Owners_<date>.csv`` (``Hospital_Owners_<date>.csv`` in November 2026)
     one row per enrollment and owner or managing party: the owner's own PAC id, whether a person (``I``) or an
     organization (``O``), the role (direct owner, indirect owner, partner, officer, director, managing employee,
     operational or managerial control...), the date of the association, the owner's name and address, the share
@@ -65,7 +65,8 @@ FACILITY_TYPES = {
     "fqhc": ("FQHC", "federally qualified health centers"),
     "rhc": ("RHC", "rural health clinics"),
 }
-FILE_KINDS = {"enrollment": "Enrollments", "owner": "All_Owners"}
+# file kind -> the pattern that follows the prefix in the file name (CMS named the November 2026 hospital file Hospital_Owners)
+FILE_KINDS = {"enrollment": "Enrollments", "owner": "(?:All_)?Owners"}
 PERSON_NAME_COLUMNS = {"owner_first_name", "owner_middle_name", "owner_last_name"}
 PAC_COLUMNS = {"pac_id", "owner_pac_id"}
 ZIP_COLUMNS = {"zip", "owner_zip"}

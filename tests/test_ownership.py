@@ -14,6 +14,7 @@ from healthcare_ledger.sources.ownership.ownership import classify, discover_own
 
 def test_discovery_by_file_name(ownership_source):
     assert classify("Hospital_All_Owners_2026.07.31_update.csv").name == "ownership_hospital_owner"
+    assert classify("Hospital_Owners_2026.11.12.csv").name == "ownership_hospital_owner"
     assert classify("SNF_Enrollments.csv").name == "ownership_snf_enrollment"
     assert classify("HHA_Enrollments_2024.01.05.csv").name == "ownership_hha_enrollment"
     assert classify("Hospital_CHOW_2026.09.29.csv") is None
