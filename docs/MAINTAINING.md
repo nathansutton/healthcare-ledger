@@ -22,9 +22,9 @@ make export          # must show "continuity with release ...: ok"
 
 `releases/sources.csv` gives the sha256 and the URL of each zip. These are the origins of the zips:
 
-- 194 zips come from the [NBER NPI/NPPES cumulative collection](https://data.nber.org/npi/).
-- 4 zips have a CMS URL: May 2025, and July, November and December 2026. In December 2026, CMS served only November and December 2026.
-- 1 zip comes from a Wayback Machine capture.
+- 195 zips come from the [NBER NPI/NPPES cumulative collection](https://data.nber.org/npi/).
+- 2 zips come from CMS: November and December 2026. In December 2026, CMS served only these two months.
+- 2 zips come from Wayback Machine captures: June 2015 and May 2025.
 
 CMS published the November 2026 file two times. The first file is from 2026-11-03. The second file replaced it on 2026-11-09, and its data is as of 2026-11-08. `sources.csv` records the second file. The NBER copy (`npi_raw_202611.zip`) has the size of the first file. Do not use it in place of the CMS file.
 
@@ -49,9 +49,10 @@ make monthly
 
 After a successful run, do these steps:
 
-1. Copy `export/` to the host. Put it in a directory that has the release id as its name.
-2. Commit `releases/<id>/` and `releases/sources.csv`.
-3. Merge them before the next monthly run.
+1. Commit `releases/<id>/` and `releases/sources.csv`.
+2. Merge them before the next monthly run.
+
+The repository publishes the recipe only: the code, the source records and the checksums. Do not commit `export/`.
 
 ## Medicare PPEF quarters
 
@@ -195,7 +196,7 @@ The loader does not append a month that is older than the newest loaded snapshot
 
 ## Privacy refusal
 
-WARNING: If `validate` or `export` finds a tax id, do not publish. Do not share the values. Send the log to the maintainer.
+WARNING: If `validate` or `export` finds a tax id, do not share the export or the values. Send the log to the maintainer.
 
 `export` does two checks:
 
@@ -205,57 +206,6 @@ WARNING: If `validate` or `export` finds a tax id, do not publish. Do not share 
 If the second check fails, `export` deletes the files that it wrote. `privacy_audit.csv` gives counts for each column, never values.
 
 Sometimes a state starts to issue license numbers in a new pattern, that is, a new license format. These licenses are NULL until you add the format to `src/healthcare_ledger/core/license_formats.csv`. To add a format is a breaking correction. The file lists the (state, format) pairs that at least 25 NPIs use. The file is frozen for each edition (METHODOLOGY 2a).
-
-## Publish on Zenodo
-
-Each release id has one Zenodo record. Each record is a new version of the same concept record. Thus the concept DOI always resolves to the newest release.
-
-```bash
-uv run healthcare-ledger package --out export --dest deposit/<release id>     # add --no-csv to leave the CSV copies out
-```
-
-`package` does these things:
-
-- It verifies each data file again against `manifest.json`.
-- It refuses an export if its `privacy_audit.csv` is missing or has a failure.
-- It writes one stored zip for each table and format. If you unzip all of them next to `SHA256SUMS`, you get the paths of the export again.
-- It writes the metadata files without change.
-- It writes `LICENSE-DATA.txt` (CC0), `zenodo.json` (the deposition metadata) and `PACKAGE_SHA256SUMS`.
-
-A Zenodo record holds a maximum of 100 files and 50 GB. If the deposit is too large, `package` stops.
-
-WARNING: You cannot undo a publication. You can only replace a published file with a new version.
-
-To upload with the Zenodo web interface, do these steps:
-
-1. On the existing record, choose "New version". For the first upload, choose "New upload".
-2. Upload all files in `deposit/<release id>/`.
-3. Paste the fields of `zenodo.json`.
-4. Check the preview.
-5. Publish.
-
-To upload with the REST API, do these steps:
-
-1. Create the new version.
-2. `PUT` each file to the bucket URL of the deposition.
-3. `PUT` `zenodo.json` as the metadata.
-4. Publish.
-
-After you publish, add the DOI to `releases/<id>/` as a `DOI` file. Also add the DOI to the README.
-
-Then measure the time of the reader's path. Do this for the first release of edition 1. Do it again each time the *Get the data* section of the README changes. Do these steps:
-
-1. Use a computer that does not have the repository. Use an empty folder.
-2. Start a clock.
-3. Open the README on GitHub.
-4. Do the steps of *Get the data* exactly: DOI, download, unzip, the one-provider query.
-5. Stop the clock when the 14 rows match.
-6. Record the time and each problem in the PR or in the release notes.
-
-Fix the section before the next release in these conditions:
-
-- The time is more than 15 minutes.
-- A step needed something that the section does not say.
 
 ## Breaking corrections
 

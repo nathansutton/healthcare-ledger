@@ -23,7 +23,7 @@ VERIFY_ALL ?=
 MONTHLY_FILES ?=
 MONTHLY_FLAG = $(if $(MONTHLY_FILES),--monthly-files)
 
-.PHONY: install test discover probe download check-sources load validate verify export package status monthly sources smoke
+.PHONY: install test discover probe download check-sources load validate verify export status monthly sources smoke
 
 install:
 	uv sync
@@ -69,11 +69,6 @@ verify:
 
 export:
 	uv run healthcare-ledger export --warehouse $(WAREHOUSE) --out $(OUT) --csv --releases $(RELEASES) $(MONTHLY_FLAG) $(RES)
-
-# Turn the export into a Zenodo deposit (docs/MAINTAINING.md, "Publish on Zenodo").
-DEPOSIT ?= deposit
-package:
-	uv run healthcare-ledger package --out $(OUT) --dest $(DEPOSIT)
 
 status:
 	uv run healthcare-ledger status --warehouse $(WAREHOUSE)

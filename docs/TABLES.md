@@ -63,20 +63,17 @@ Each table is a directory under `parquet/`, partitioned by `effective_year` (hiv
 
 Each export has a `README.md` with a worked example and recipes for DuckDB, Python, R and Stata. It also has `CITATION.cff`, `data_dictionary.csv`, `snapshots.csv`, `privacy_audit.csv`, `SHA256SUMS` and `manifest.json`. The exporter writes `manifest.json` last. If `manifest.json` is not there, the export is not complete.
 
-## Reading a release
+## Reading an export
 
-1. Download `README.md`, `manifest.json`, `SHA256SUMS`, `data_dictionary.csv`, `snapshots.csv` and `parquet_provider.zip` into one empty folder.
-2. Unzip `parquet_provider.zip` in that folder.
-3. When you need another table, download its `parquet_<table>.zip` into the same folder and unzip it. For example, `provider_taxonomy` is 0.4 GB. The full release is about 3.5 GB.
-4. To check the files, run `sha256sum -c --ignore-missing SHA256SUMS`. On Windows, run `certutil -hashfile <file> SHA256`.
+`healthcare-ledger export` writes the tables to `export/`. DuckDB reads the Parquet files directly, and you do not need this package for that.
 
-If you get `IO Error: No files found that match the pattern "parquet/provider/*/*.parquet"`, DuckDB is not in the folder with the unzipped files. Go to that folder and run the query again.
+If you get `IO Error: No files found that match the pattern`, run the query from the directory that contains `export/`.
 
-To read the data from Python, run `pip install git+https://github.com/nathansutton/healthcare-ledger`. Then `healthcare_ledger.connect("<that folder>")` gives one view for each table. If you query a table that you did not download, the error tells you which zip to get.
+From Python, `healthcare_ledger.connect("export")` gives one view for each table.
 
-The `README.md` of the release has recipes for DuckDB, Python, R and Stata.
+To check the files, run `sha256sum -c SHA256SUMS` in `export/`. The `README.md` in `export/` has recipes for DuckDB, Python, R and Stata.
 
-To cite the data, use the release id. It is in `manifest.json` and in the title of the Zenodo record. Do not cite the concept DOI, because it moves to each new release.
+To cite an export, use its release id. It is in `manifest.json`.
 
 ## Monthly files
 

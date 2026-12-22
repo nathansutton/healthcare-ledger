@@ -6,8 +6,8 @@ lazily from the Parquet files (nothing is copied). The hive partition column ``e
 repeats the year of ``effective_date``. The CSV files of a release (``snapshots``, ``data_dictionary``, ...) are
 views too.
 
-A release downloaded in part (some of its per-table zips) still opens: a table that ``manifest.json`` lists but
-whose files are not there is a view with the table's columns that raises, when queried, which zip to download.
+An export copied in part (some of its table directories) still opens: a table that ``manifest.json`` lists but
+whose files are not there is a view with the table's columns that raises, when queried, which directory is missing.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ def _no_manifest(root: Path, what: str, fix: str) -> ValueError:
 
 
 def _columns(root: Path) -> dict[str, list[tuple[str, str]]]:
-    """Each table's (column, type) from the release's data_dictionary.csv, if it was downloaded."""
+    """Each table's (column, type) from the export's data_dictionary.csv, if it is there."""
     cols: dict[str, list[tuple[str, str]]] = {}
     path = root / "data_dictionary.csv"
     if path.is_file():
@@ -58,8 +58,8 @@ def connect(export: str | Path | None = None) -> duckdb.DuckDBPyConnection:
 
     root = Path(export).resolve()
     if not (root / "manifest.json").is_file():
-        raise _no_manifest(root, "export", "pass the folder you unzipped the release into (every zip goes into "
-                                           "that one folder, next to manifest.json and SHA256SUMS)")
+        raise _no_manifest(root, "export", "pass the folder that `healthcare-ledger export` wrote (it has "
+                                           "manifest.json, SHA256SUMS and parquet/)")
     parquet = root / "parquet"
     for d in sorted(p for p in parquet.iterdir() if p.is_dir()) if parquet.is_dir() else ():
         if any(d.glob("effective_year=*")):
@@ -74,13 +74,13 @@ def connect(export: str | Path | None = None) -> duckdb.DuckDBPyConnection:
     for table in manifest.get("row_counts", {}):
         if table in views:
             continue
-        msg = (f"{table} is in release {manifest.get('release_id', '?')} but not downloaded: get "
-               f"parquet_{table}.zip from the release's Zenodo record and unzip it in {root}")
+        msg = (f"{table} is in release {manifest.get('release_id', '?')} but its files are missing: copy "
+               f"parquet/{table}/ into {root}, or run `healthcare-ledger export` again")
         err = f"error({_lit(msg)})"
         # every column is the error, so a query that names a column raises before any filter can fold it away;
         # the error in the filter raises for count(*). The columns come from data_dictionary.csv, so DESCRIBE
         # and column names bind as on the real table.
-        cols = ", ".join(f"CAST({err} AS {t}) AS \"{c}\"" for c, t in columns.get(table, [])) or f"{err} AS not_downloaded"
+        cols = ", ".join(f"CAST({err} AS {t}) AS \"{c}\"" for c, t in columns.get(table, [])) or f"{err} AS missing"
         con.execute(f"CREATE VIEW {table} AS SELECT {cols} FROM range(1) WHERE {err} IS NULL")
-        views[table] = "(not downloaded)"
+        views[table] = "(missing)"
     return con

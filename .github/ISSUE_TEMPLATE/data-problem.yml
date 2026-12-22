@@ -1,5 +1,5 @@
 name: Data problem
-description: A value, version or snapshot in a published release looks wrong
+description: A value, version or snapshot looks wrong
 title: "[data] "
 labels: ["data"]
 body:
@@ -11,7 +11,7 @@ body:
     id: release
     attributes:
       label: Release id
-      description: From `manifest.json`, `README.md` or `CITATION.cff` in the directory you downloaded, e.g. `e1-20261011-3fa9c2d1`.
+      description: From `manifest.json`, `README.md` or `CITATION.cff` in your export directory, e.g. `e1-20261011-3fa9c2d1`.
       placeholder: e1-20261011-3fa9c2d1
     validations:
       required: true

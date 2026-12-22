@@ -32,20 +32,38 @@ healthcare-ledger stacks up the old files and keeps every version of every recor
 
 They join on NPI, CCN and the Medicare enrollment id. [Tables](docs/TABLES.md) has every table and how to query it.
 
-## Get the data
+## Build it
 
-**Not published yet.** The first release will go on Zenodo as Parquet and CSV, and its DOI will go here. Until then you have to [build it](#build-it-yourself).
+This repo is the recipe. It doesn't host the tables, so you build them on your own machine from the public files.
 
-Once it is up, you won't need this package. Download `parquet_provider.zip` (about 2.2 GB), unzip it, and open [DuckDB](https://duckdb.org/docs/installation/) in the same folder. This is the query behind the table above:
+You need Linux or macOS, Python 3.12+, [uv](https://docs.astral.sh/uv/) and `unzip`. Start with one month, which takes a 1.2 GB download and about 15 GB of disk:
+
+```bash
+uv sync
+uv run healthcare-ledger smoke
+```
+
+The full NPPES history is 140 GB of zips and takes hours:
+
+```bash
+uv run healthcare-ledger download
+uv run healthcare-ledger load
+uv run healthcare-ledger validate
+uv run healthcare-ledger export
+```
+
+[Building the ledger](docs/BUILDING.md) covers the other four sources and smaller machines.
+
+What comes out is Parquet, and any [DuckDB](https://duckdb.org/docs/installation/) can read it. This is the query behind the table at the top:
 
 ```sql
 -- 14 rows
 SELECT effective_date, end_date, practice_address_1, practice_city
-FROM read_parquet('parquet/provider/*/*.parquet', hive_partitioning = true)
+FROM read_parquet('export/parquet/provider/*/*.parquet', hive_partitioning = true)
 WHERE npi = '1205089596' ORDER BY effective_date;
 ```
 
-For the registry as it stood on any day, keep the rows where `effective_date` is on or before that day and `end_date` is after it or NULL. [Reading a release](docs/TABLES.md#reading-a-release) covers the other tables, checksums and Python.
+For the registry as it stood on any day, keep the rows where `effective_date` is on or before that day and `end_date` is after it or NULL.
 
 ## Why
 
@@ -55,6 +73,8 @@ Here they are one table. If you don't trust it, `verify` rebuilds a month from t
 
 ## Why not
 
+You want a file to download. There isn't one.
+
 You only need to look up an NPI today. The [CMS registry](https://npiregistry.cms.hhs.gov/) does that, and it's free.
 
 You need claims, prices or patients. None of that is in here.
@@ -63,25 +83,14 @@ You need the date something really happened. These are the dates CMS showed a ch
 
 You want to count versions as events. CMS upper-cased nearly everyone's name in 2009, and dropped the group taxonomy for one month in October 2026. Both made new versions of records that hadn't changed. The [limits](docs/TABLES.md#limits) are worth reading before you count anything.
 
-## Build it yourself
-
-You need Linux or macOS, Python 3.12+, [uv](https://docs.astral.sh/uv/) and `unzip`. Start with one month, which takes a 1.2 GB download and about 15 GB of disk:
-
-```bash
-uv sync
-uv run healthcare-ledger smoke
-```
-
-The full archive takes hours and about 150 GB. [Building the ledger](docs/BUILDING.md) covers it.
-
 ## Documentation
 
 - [Tables](docs/TABLES.md): every table, its key, example queries and the known limits.
 - [Building the ledger](docs/BUILDING.md): the one-month trial, the full build and adding your own source.
 - [Methodology](docs/METHODOLOGY.md): how versions are made, what gets removed for privacy, and the oddities of each CMS file.
-- [Maintaining](docs/MAINTAINING.md): the monthly update and how a release gets out.
+- [Maintaining](docs/MAINTAINING.md): the monthly update, new files and corrections.
 - [Getting started notebook](examples/getting-started/): a tour of the export with the output saved.
 
 Found something wrong in the data? [Tell us](https://github.com/nathansutton/healthcare-ledger/issues/new?template=data-problem.yml).
 
-The code is Apache 2.0. The data is [CC0](https://creativecommons.org/publicdomain/zero/1.0/); please cite the release id and CMS.
+The code is Apache 2.0. The records are CMS's, so cite CMS, and give the release id in your export's `manifest.json` so someone else can tell which build you used.

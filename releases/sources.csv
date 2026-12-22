@@ -178,7 +178,7 @@ snapshot_id,file,bytes,sha256,origin,url
 20250209,NPPES_Data_Dissemination_February_2025.zip,1036370987,f6ceaef30aa182a549b1375a2e5fc860db283fbd747a900f44b541019e968260,nber,https://data.nber.org/npi/zip/2025/npi_202502.zip
 20250309,NPPES_Data_Dissemination_March_2025.zip,1043571340,4697fc0107a41353d2c570cd95a05cc31f44d746fc91ee25506647d5d67dd85f,nber,https://data.nber.org/npi/zip/2025/npi_202503.zip
 20250413,NPPES_Data_Dissemination_April_2025.zip,1051589582,c36c8236ca1578aaafe7882c23a8886d89ad1cfa015afb134d11c3a8edbf2617,nber,https://data.nber.org/npi/zip/2025/npi_202504.zip
-20250511,NPPES_Data_Dissemination_May_2025.zip,1057111690,2c6fc140499acd3a2240c3691cf5a60169d8ff222f5debe37d442af34eec4fd6,cms,https://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2025.zip
+20250511,NPPES_Data_Dissemination_May_2025.zip,1057111690,2c6fc140499acd3a2240c3691cf5a60169d8ff222f5debe37d442af34eec4fd6,wayback,https://web.archive.org/web/20250524013754id_/https://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2025.zip
 20250608,NPPES_Data_Dissemination_June_2025.zip,1062983527,61e91b0d07cfc84b10c182bfcfebd186f58ab70632e68336ec87b658c914934a,nber,https://data.nber.org/npi/zip/2025/npi_202506.zip
 20250713,NPPES_Data_Dissemination_July_2025.zip,1070659215,714abe42cd61b8bce6b7a2da63913a27d58f51ba78989c03cec050e0cbcc558f,nber,https://data.nber.org/npi/zip/2025/npi_202507.zip
 20250810,NPPES_Data_Dissemination_August_2025.zip,1076787735,28ea25900d302cf48f93c53390a2e40a957e340895bac812fd99fdbb1178bbed,nber,https://data.nber.org/npi/zip/2025/npi_202508.zip
@@ -192,7 +192,7 @@ snapshot_id,file,bytes,sha256,origin,url
 20260412,NPPES_Data_Dissemination_April_2026_V2.zip,1125197545,c8ab555af539bbb36af9cf94ec2252907ce34e824f7f1f3ee49a8b1cdac06450,nber,https://data.nber.org/npi/zip/2026/npi_raw_202604.zip
 20260510,NPPES_Data_Dissemination_May_2026_V2.zip,1131435518,9a9da73f99e77372f796eb3230f9e2258c57079d1c71215b0546020fc3a9c17b,nber,https://data.nber.org/npi/zip/2026/npi_raw_202605.zip
 20260607,NPPES_Data_Dissemination_June_2026_V2.zip,1137408535,e73068bbafb9ed72bb9303b36a1091ddce66f6e510a99fa1ca3339a04954cfea,nber,https://data.nber.org/npi/zip/2026/npi_raw_202606.zip
-20260712,NPPES_Data_Dissemination_July_2026_V2.zip,1145146362,82b43e03504550112bd375d66c3498a259dbaa2172824d57dc3f3241e9994adf,cms,https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2026_V2.zip
+20260712,NPPES_Data_Dissemination_July_2026_V2.zip,1145146362,82b43e03504550112bd375d66c3498a259dbaa2172824d57dc3f3241e9994adf,nber,https://data.nber.org/npi/zip/2026/npi_raw_202607.zip
 20260809,NPPES_Data_Dissemination_August_2026_V2.zip,1151460412,8242b80b1f54ad5b54ffcb21147075ca2a116e29bf87f4858e387dd98ad90822,nber,https://data.nber.org/npi/zip/2026/npi_raw_202608.zip
 20260913,NPPES_Data_Dissemination_September_2026_V2.zip,1159503721,6573e0d148c18a9a9d974248d77447744bd9666aa288c38d13ebf3d766e3cec4,nber,https://data.nber.org/npi/zip/2026/npi_raw_202609.zip
 20261011,NPPES_Data_Dissemination_October_2026_V2.zip,1159720219,45b17c5fbfb919c4fa4878c0bbbeca979c4fa3bc87a6d733682b61a3e63c662e,nber,https://data.nber.org/npi/zip/2026/npi_raw_202610.zip

@@ -393,13 +393,11 @@ with one row per *version* of its record and the dates that version was valid. T
 published it on any snapshot date can be reconstructed exactly from these files.
 
 Produced by [healthcare-ledger]({REPO_URL}). Its NPPES part, "NPPES over time", is the successor to the
-National Bureau of Economic Research's NPI/NPPES cumulative collection. Each release is a version of one Zenodo
-record, whose concept DOI always resolves to the newest release. Release id: **`{ctx.release_id}`** (see *How to cite*).
+National Bureau of Economic Research's NPI/NPPES cumulative collection.
+Release id: **`{ctx.release_id}`** (see *How to cite*).
 
-You do not need every file. To start, download `README.md`, `manifest.json`, `SHA256SUMS`,
-`data_dictionary.csv`, `snapshots.csv` and `parquet_provider.zip` into one empty folder and unzip
-there; add other `parquet_<table>.zip` files as you need them. `sha256sum -c --ignore-missing SHA256SUMS`
-checks what you downloaded (on Windows, `certutil -hashfile <file> SHA256` one file at a time).
+`sha256sum -c --ignore-missing SHA256SUMS` checks the files, in full or in part (on Windows,
+`certutil -hashfile <file> SHA256` one file at a time).
 
 {example_block}
 ## The registry as of a date
@@ -423,7 +421,7 @@ earlier snapshot. `snapshots.csv` lists every snapshot date.
 {table_rows}{monthly_row}{snapshot_rows}| `data_dictionary.csv` | every exported column with its type, CMS header and any suppression note |
 | `privacy_audit.csv` | per text column: rows scanned for formatted SSNs and EINs and nine-digit numbers, and the verdict |
 | `manifest.json` | release id, counts, and the size and SHA-256 of every file |
-| `SHA256SUMS` | checksums of the data files; `sha256sum -c --ignore-missing SHA256SUMS` verifies a download, in full or in part |
+| `SHA256SUMS` | checksums of the data files; `sha256sum -c --ignore-missing SHA256SUMS` verifies a copy, in full or in part |
 | `CITATION.cff` | citation metadata for this release |
 {csv_section}
 Every table is a directory hive-partitioned by `effective_year` (the year of `effective_date`), so every
@@ -516,10 +514,8 @@ Cite the release id so a reader can get exactly these rows. `CITATION.cff` in th
 the metadata (dataset type, release `{ctx.release_id}`, CC0 1.0). Please also cite CMS NPPES as the source.
 
 > Sutton, Nathan. *healthcare-ledger: dated history of the CMS provider registries*, release
-> {ctx.release_id}. Zenodo (the release's DOI is on its record). Underlying data: Centers for Medicare &
+> {ctx.release_id}. {REPO_URL}. Underlying data: Centers for Medicare &
 > Medicaid Services, NPPES Data Dissemination.
-
-Cite the release you used, not the concept DOI: the concept DOI moves to each new release.
 
 ## Releases and editions
 
