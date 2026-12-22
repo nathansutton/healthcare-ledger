@@ -125,9 +125,12 @@ def test_repository_readme_snippets_run(export_dir, tmp_path, monkeypatch):
     for sql in blocks(download, "sql"):
         _run_sql(sql, export_dir)
     sql_blocks = blocks(text, "sql")
-    for sql in blocks(build, "sql"):
+    tables = (REPO / "docs" / "TABLES.md").read_text()   # the reference queries, also run from a checkout
+    assert blocks(tables, "sql") and blocks(tables, "python"), "docs/TABLES.md lost its examples"
+    sql_blocks += blocks(tables, "sql")
+    for sql in blocks(build, "sql") + blocks(tables, "sql"):
         _run_sql(sql, tmp_path)
-    for code in blocks(text, "python"):
+    for code in blocks(text, "python") + blocks(tables, "python"):
         exec(compile(code, "<repo-readme>", "exec"), {})  # noqa: S102
     assert not any("FROM provider\n" in b or "FROM provider " in b for b in sql_blocks), \
         "README SQL must read the Parquet files, not a bare table (the Python example opens them with healthcare_ledger.connect)"
