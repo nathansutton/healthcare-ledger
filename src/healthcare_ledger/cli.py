@@ -5,7 +5,7 @@ Any source:       download, load, sources, reset with --source-name nppes (defau
                   Enrollments and All Owners) or doctors_clinicians, plus any source an installed package registers
                   under the ``healthcare_ledger.sources`` entry point; docs/MAINTAINING.md
 Build and check:  validate, status (every loaded source); discover, verify, rollback (NPPES)
-Publish:          export, package, monthly (download, load, validate, verify,
+Export:           export, monthly (download, load, validate, verify,
                   continuity check and export in one command; see docs/MAINTAINING.md)
 Try it:           smoke (one NPPES month end to end: download, load, validate, verify, export, read back)
 
@@ -133,13 +133,6 @@ def cmd_sources(a: argparse.Namespace) -> int:
     finally:
         con.close()
     print(f"{Path(a.releases) / src.sources_file} written; {empty} row(s) still need a url")
-    return 0
-
-
-def cmd_package(a: argparse.Namespace) -> int:
-    from .core.package import package
-    files = package(Path(a.out), Path(a.dest), include_csv=not a.no_csv)
-    print(f"{a.dest}: {len(files) + 1} files, {sum(f['bytes'] for f in files) / 1e9:.1f} GB")
     return 0
 
 
@@ -287,12 +280,6 @@ def build_parser() -> argparse.ArgumentParser:
     _warehouse_arg(sr)
     sr.add_argument("--releases", default=DEFAULT_RELEASES, help=f"release records directory (default {DEFAULT_RELEASES})")
     sr.set_defaults(fn=cmd_sources)
-
-    pk = sub.add_parser("package", help="turn a finished export into a Zenodo deposit: one zip per table, metadata, checksums")
-    pk.add_argument("--out", default=DEFAULT_OUT, help="the export directory")
-    pk.add_argument("--dest", default="deposit", help="empty directory for the deposit")
-    pk.add_argument("--no-csv", action="store_true", help="leave the gzipped CSV copies out of the deposit")
-    pk.set_defaults(fn=cmd_package)
 
     e = sub.add_parser("export", help="write the release files (Parquet, optional CSV, README, CITATION, manifest)")
     _warehouse_arg(e)

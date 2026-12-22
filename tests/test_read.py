@@ -1,4 +1,4 @@
-"""healthcare_ledger.connect() on a release as a researcher downloads it: in full, in part, or pointed at the wrong folder."""
+"""healthcare_ledger.connect() on an export: in full, in part, or pointed at the wrong folder."""
 
 from __future__ import annotations
 
@@ -30,8 +30,8 @@ def release(tmp_path_factory) -> Path:
 
 @pytest.fixture
 def partial(release, tmp_path) -> Path:
-    """What a researcher has after downloading parquet_provider.zip and the metadata files: no other table."""
-    d = tmp_path / "download"
+    """An export copied in part: the provider table and the metadata files, no other table."""
+    d = tmp_path / "partial"
     d.mkdir()
     for f in release.iterdir():
         if f.is_file():
@@ -46,13 +46,13 @@ def test_full_release_reads_every_table(release):
     assert con.execute("SELECT count(*) FROM provider_taxonomy").fetchone() == (2,)
 
 
-def test_a_table_not_downloaded_names_its_zip(partial):
+def test_a_missing_table_names_its_directory(partial):
     con = healthcare_ledger.connect(partial)
     assert con.execute("SELECT count(*) FROM provider").fetchone() == (2,)
     for sql in ("SELECT count(*) FROM provider_taxonomy",
                 "SELECT npi, taxonomy_code FROM provider_taxonomy WHERE npi = '1000000001'"):
-        with pytest.raises(duckdb.Error, match=r"provider_taxonomy is in release e1-\S+ but not downloaded: get "
-                                               r"parquet_provider_taxonomy\.zip"):
+        with pytest.raises(duckdb.Error, match=r"provider_taxonomy is in release e1-\S+ but its files are missing: "
+                                               r"copy parquet/provider_taxonomy/"):
             con.execute(sql).fetchall()
 
 
@@ -60,7 +60,7 @@ def test_metadata_only_still_opens(partial):
     shutil.rmtree(partial / "parquet")
     con = healthcare_ledger.connect(partial)
     assert con.execute("SELECT count(*) FROM snapshots").fetchone() == (2,)
-    with pytest.raises(duckdb.Error, match="parquet_provider.zip"):
+    with pytest.raises(duckdb.Error, match="copy parquet/provider/"):
         con.execute("SELECT count(*) FROM provider").fetchall()
 
 

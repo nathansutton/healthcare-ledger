@@ -114,20 +114,17 @@ def test_export_readme_example_table_matches_data(export_dir):
 
 
 def test_repository_readme_snippets_run(export_dir, tmp_path, monkeypatch):
-    # "Get the data" runs inside the folder a release was unzipped into; the sections from "Build it yourself" on
-    # run from a checkout, reading ./export/. Run each part from a directory laid out that way.
+    # the README and docs/TABLES.md examples run from a checkout, reading ./export/
     (tmp_path / "export").symlink_to(export_dir, target_is_directory=True)
     monkeypatch.chdir(tmp_path)
     text = (REPO / "README.md").read_text()
-    download, sep, build = text.partition("\n## Build it yourself")
-    assert sep, "README lost its 'Build it yourself' section"
-    assert blocks(download, "sql"), "README's 'Get the data' lost its query"
-    for sql in blocks(download, "sql"):
-        _run_sql(sql, export_dir)
-    sql_blocks = blocks(text, "sql")
-    for sql in blocks(build, "sql"):
+    tables = (REPO / "docs" / "TABLES.md").read_text()
+    assert blocks(text, "sql"), "README lost its query"
+    assert blocks(tables, "sql") and blocks(tables, "python"), "docs/TABLES.md lost its examples"
+    sql_blocks = blocks(text, "sql") + blocks(tables, "sql")
+    for sql in sql_blocks:
         _run_sql(sql, tmp_path)
-    for code in blocks(text, "python"):
+    for code in blocks(text, "python") + blocks(tables, "python"):
         exec(compile(code, "<repo-readme>", "exec"), {})  # noqa: S102
     assert not any("FROM provider\n" in b or "FROM provider " in b for b in sql_blocks), \
         "README SQL must read the Parquet files, not a bare table (the Python example opens them with healthcare_ledger.connect)"

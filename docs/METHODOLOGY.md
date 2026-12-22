@@ -354,4 +354,4 @@ A change that alters a released fingerprint is a breaking correction. For a brea
 
 ## 10. Change log
 
-The entries have dates, with the newest entry last. The first published release starts edition 1. The project has not published a release yet. After that release, each breaking correction needs an entry here, dated after the export date of the previous release. `export --new-edition` checks this date. The export README contains the log.
+The entries have dates, with the newest entry last. The first recorded release starts edition 1. The project has not recorded a release yet. After that release, each breaking correction needs an entry here, dated after the export date of the previous release. `export --new-edition` checks this date. The export README contains the log.
