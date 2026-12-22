@@ -284,7 +284,7 @@ Each file is one stream, with the enrollment id as key: `ownership_<type>_enroll
 
 The source directory has one subdirectory for each CMS release date, `YYYY-MM-DD`. Each subdirectory holds the files of that CMS release, with the CMS names. The as-of date is the extract date in the file names. The first SNF and hospital files have no extract date in their names. For these files, the as-of date is the release date that data.cms.gov gives.
 
-Most CMS releases have only the hospital and SNF files. A stream that is not in a CMS release closes nothing (section 4). `releases/ownership_sources.csv` pins all 296 files of the 53 CMS releases, September 2022 to September 2026, with their data.cms.gov urls. Sometimes CMS re-published a release (`Hospital_All_Owners_2026.07.31_update.csv`). Then the loader loads the update.
+Most CMS releases have only the hospital and SNF files. A stream that is not in a CMS release closes nothing (section 4). `releases/ownership_sources.csv` pins all 300 files of the 54 CMS releases, September 2022 to November 2026, with their data.cms.gov urls. Sometimes CMS re-published a release (`Hospital_All_Owners_2026.07.31_update.csv`). Then the loader loads the update. CMS named the November 2026 hospital owners file `Hospital_Owners_2026.11.12.csv`, without `All`. The loader accepts the two names.
 
 Rules 2 to 5 apply, with the enrollment id in place of the NPI, and with these additions:
 

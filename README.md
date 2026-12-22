@@ -6,7 +6,7 @@ The ledger has five sources:
 
 | Source | What it lists | Files |
 |---|---|---|
-| **NPPES** | Every NPI in the CMS registry | 197 monthly files, 2007-11-12 to 2026-10-11 |
+| **NPPES** | Every NPI in the CMS registry | 199 monthly files, 2007-11-12 to 2026-12-13 |
 | **Medicare PPEF** | The fee-for-service enrollments in PECOS, and the groups through which each clinician bills | 43 quarterly files, 2016-02-01 to 2026-09-29 |
 | **Provider of Services (POS)** | The Medicare-certified hospitals, nursing homes, home health agencies and other facilities | 38 files, 2011-12-31 to 2026-09-30 (annual at first, quarterly from 2019) |
 | **Medicare facility Enrollments and All Owners** | The enrollments and owners of hospitals, nursing homes, home health agencies, hospices, FQHCs and RHCs | From 2022 |
@@ -205,19 +205,21 @@ The files are large: 0.3 to 0.8 GB for each month, and about 100 GB for the full
 
 ## Limits
 
-- The archive has 197 files, from 2007-11-12 to 2026-10-11.
+- The archive has 199 files, from 2007-11-12 to 2026-12-13.
 - The files are monthly from April 2011, except May 2013.
 - Before April 2011 there are 11 files, two to five for each year. Thus a change in those years can be up to a year older than its `effective_date`.
 - CMS made some edits to the full file, for example upper-case names in April 2009. These edits make a new version for almost all providers.
+- The October 2026 file has no values in the `taxonomy_group_*` columns. The values came back in November 2026. This makes two extra versions for approximately 1.1 million providers.
 - Cosmetic edits, for example `ST. LOUIS` to `ST LOUIS`, also make versions.
 
 ## Status
 
 There is no release yet. The current build has:
 
-- 9,852,261 NPIs and 30,017,747 provider versions, over 197 monthly snapshots (2007-11-12 to 2026-10-11)
+- 9,953,701 NPIs and 31,503,700 provider versions, over 199 monthly snapshots (2007-11-12 to 2026-12-13)
 - 43 Medicare PPEF quarters (2016-02-01 to 2026-09-29)
 - 38 Provider of Services quarters (2011-12-31 to 2026-09-30)
+- 54 releases of the Medicare facility Enrollments and All Owners files (2022-09-20 to 2026-11-12)
 
 ## License and citation
 
